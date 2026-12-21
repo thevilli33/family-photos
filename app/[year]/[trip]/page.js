@@ -13,7 +13,7 @@ export default async function TripPage({ params }) {
     key: p._key,
     caption: p.caption || '',
     thumb: imageUrl(p.ref, { w: 360, h: 360, q: 60 }),
-    large: imageUrl(p.ref, { w: 1600, q: 75 }),
+    large: imageUrl(p.ref, { w: 1280, q: 70 }),
     download: imageUrl(p.ref, { dl: `${trip.year}-${slug}-${i + 1}` }),
   }))
   return (
