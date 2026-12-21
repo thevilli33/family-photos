@@ -18,6 +18,13 @@ export default function Gallery({ photos }) {
   }, [open, step])
 
   const p = open === null ? null : photos[open]
+  const [loaded, setLoaded] = useState(false)
+  useEffect(() => setLoaded(false), [open])
+  // Preload the neighbours so next/previous feel instant
+  useEffect(() => {
+    if (open === null) return
+    ;[1, -1].forEach((d) => { new Image().src = photos[(open + d + photos.length) % photos.length].large })
+  }, [open, photos])
   return (
     <>
       <div className="grid photos">
@@ -29,7 +36,10 @@ export default function Gallery({ photos }) {
       </div>
       {p && (
         <div className="lightbox" onClick={close}>
-          <img src={p.large} alt={p.caption} onClick={(e) => e.stopPropagation()} />
+          <div className="stage" onClick={(e) => e.stopPropagation()}>
+            <img className="blur" src={p.thumb} alt="" />
+            <img className={loaded ? 'full ready' : 'full'} src={p.large} alt={p.caption} onLoad={() => setLoaded(true)} />
+          </div>
           <div className="bar" onClick={(e) => e.stopPropagation()}>
             <button onClick={() => step(-1)} aria-label="Previous">‹</button>
             <span>{open + 1} / {photos.length}</span>

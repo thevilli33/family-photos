@@ -12,8 +12,8 @@ export default async function TripPage({ params }) {
   const photos = trip.photos.map((p, i) => ({
     key: p._key,
     caption: p.caption || '',
-    thumb: imageUrl(p.ref, { w: 500, h: 500 }),
-    large: imageUrl(p.ref, { w: 1800 }),
+    thumb: imageUrl(p.ref, { w: 360, h: 360, q: 60 }),
+    large: imageUrl(p.ref, { w: 1600, q: 75 }),
     download: imageUrl(p.ref, { dl: `${trip.year}-${slug}-${i + 1}` }),
   }))
   return (
